@@ -3,7 +3,22 @@ const header = `<header class="site-header"><a class="brand" href="index.html"><
 const footer = `<footer class="site-footer"><span>© <span id="year"></span> Dr. Harin M. Mohan</span><span>Academic Portfolio · Electrical Engineering</span><a href="mailto:harinmm@tkmce.ac.in">Contact</a></footer>`;
 if(document.getElementById("shared-header")) document.getElementById("shared-header").outerHTML=header;
 if(document.getElementById("shared-footer")) document.getElementById("shared-footer").outerHTML=footer;
-document.querySelectorAll(".main-nav a").forEach(a=>{if(a.getAttribute("href")===location.pathname.split("/").pop())a.classList.add("active")});
+/* Set the active navigation item from the current page URL. */
+function setActiveNavigation(){
+  const currentPath = window.location.pathname.replace(/\\/+$/, "");
+  const currentPage = currentPath.split("/").pop() || "index.html";
+
+  document.querySelectorAll(".main-nav a").forEach(link=>{
+    const target = new URL(link.getAttribute("href"), window.location.href);
+    const targetPage = target.pathname.replace(/\\/+$/, "").split("/").pop() || "index.html";
+    const isActive = targetPage === currentPage;
+
+    link.classList.toggle("active", isActive);
+    if(isActive) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  });
+}
+setActiveNavigation();
 const toggle=document.querySelector(".menu-toggle"); if(toggle) toggle.addEventListener("click",()=>{const nav=document.querySelector(".main-nav");const open=nav.classList.toggle("open");toggle.setAttribute("aria-expanded",String(open))});
 document.querySelectorAll("main > section, .page-hero, .content-section").forEach(el=>el.classList.add("fade-in"));
 const year=document.getElementById("year"); if(year)year.textContent=new Date().getFullYear();
