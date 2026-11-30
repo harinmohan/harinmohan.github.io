@@ -28,40 +28,49 @@ function renderVideos(id,arr){const el=document.getElementById(id);if(!el||!arr)
 loadData();
 async function loadMetrics(){try{const r=await fetch(DATA_BASE+"openalex-metrics.json");if(!r.ok)return;const m=await r.json();if(m.cited_by_count!=null)document.getElementById("metric-citations").textContent=Number(m.cited_by_count).toLocaleString();if(m.h_index!=null)document.getElementById("metric-hindex").textContent=m.h_index;if(m.i10_index!=null)document.getElementById("metric-i10").textContent=m.i10_index;if(m.updated_at)document.getElementById("metric-updated").textContent="Source: OpenAlex · Updated "+m.updated_at}catch(e){}}loadMetrics();
 
-/* Code 009: accessible Rubik-style photo-cube shuffle on click */
+/* Code 009: accessible click-to-shuffle photo cube */
 (function initPhotoCubeShuffle(){
-  const cube = document.querySelector(".cube-stage .photo-cube");
-  if (!cube || cube.dataset.rubikReady === "true") return;
-  cube.dataset.rubikReady = "true";
+  const cube = document.getElementById("photoCube") || document.querySelector(".cube-stage .photo-cube");
+  if (!cube) return;
+
   cube.setAttribute("role", "button");
   cube.setAttribute("tabindex", "0");
-  cube.setAttribute("aria-label", "Shuffle the six-photo cube");
+  cube.setAttribute("aria-label", "Click to shuffle the six-photo cube");
   cube.setAttribute("title", "Click to shuffle the photo cube");
 
   let busy = false;
-  const finishShuffle = () => {
-    cube.classList.remove("is-shuffling");
-    busy = false;
-  };
-  const shuffle = () => {
+  let unlockTimer;
+
+  function shuffleCube() {
     if (busy) return;
     busy = true;
-    /* Remove and re-add the class to restart the shuffle animation.
-       Do not set an inline animation:none: that would override the CSS animation. */
+    window.clearTimeout(unlockTimer);
+
+    // Remove any previous shuffle class, force a layout refresh, then restart it.
     cube.classList.remove("is-shuffling");
     void cube.offsetWidth;
     cube.classList.add("is-shuffling");
-  };
-  cube.addEventListener("click", shuffle);
+
+    // Safety unlock in case the browser suppresses animationend.
+    unlockTimer = window.setTimeout(() => {
+      cube.classList.remove("is-shuffling");
+      busy = false;
+    }, 1900);
+  }
+
+  cube.addEventListener("click", shuffleCube);
   cube.addEventListener("keydown", event => {
     if (event.key === "Enter" || event.key === " ") {
       event.preventDefault();
-      shuffle();
+      shuffleCube();
     }
   });
+
   cube.addEventListener("animationend", event => {
-    if (event.animationName === "cube-rubik-shuffle") finishShuffle();
+    if (event.animationName === "code009-cube-click-shuffle") {
+      window.clearTimeout(unlockTimer);
+      cube.classList.remove("is-shuffling");
+      busy = false;
+    }
   });
-  /* If reduced-motion settings suppress animation events, unlock immediately. */
-  cube.addEventListener("animationcancel", finishShuffle);
 })();
