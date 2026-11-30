@@ -281,3 +281,328 @@
   object-fit:contain;
   display:block;
 }
+
+
+/* Code 009 — animated academic solar system */
+.education-solar-section{
+  margin:58px 0 34px;
+  padding:12px 0 8px;
+}
+.education-solar-heading{
+  text-align:center;
+  margin:0 auto 10px;
+  max-width:690px;
+}
+.education-solar-heading .eyebrow{
+  margin:0 0 7px;
+}
+.education-solar-heading h2{
+  margin:0 0 8px;
+  color:var(--navy2);
+  font:800 clamp(25px,3vw,34px)/1.2 Manrope,sans-serif;
+}
+.education-solar-heading p:last-child{
+  margin:0;
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.6;
+}
+.education-solar-stage{
+  position:relative;
+  width:100%;
+  max-width:1160px;
+  height:680px;
+  margin:20px auto 0;
+  isolation:isolate;
+  overflow:hidden;
+  border-radius:22px;
+  background:
+    radial-gradient(ellipse at 50% 49%,rgba(255,246,220,.58) 0,rgba(255,255,255,0) 27%),
+    radial-gradient(ellipse at 50% 50%,rgba(83,178,209,.065) 0,rgba(255,255,255,0) 68%);
+}
+.edu-orbit{
+  position:absolute;
+  left:50%;
+  top:50%;
+  border:1.25px solid rgba(61,139,169,.22);
+  border-radius:50%;
+  transform-origin:center;
+  pointer-events:none;
+  z-index:1;
+  box-shadow:0 0 0 1px rgba(255,255,255,.72),inset 0 0 16px rgba(84,215,242,.025);
+}
+.edu-orbit--inner{
+  width:53%;
+  height:43%;
+  animation:edu-orbit-turn 27s linear infinite;
+}
+.edu-orbit--middle{
+  width:73%;
+  height:62%;
+  border-color:rgba(190,150,78,.24);
+  animation:edu-orbit-turn 39s linear infinite reverse;
+}
+.edu-orbit--outer{
+  width:92%;
+  height:80%;
+  border-color:rgba(118,103,177,.2);
+  animation:edu-orbit-turn 53s linear infinite;
+}
+@keyframes edu-orbit-turn{
+  from{transform:translate(-50%,-50%) rotate(-9deg)}
+  to{transform:translate(-50%,-50%) rotate(351deg)}
+}
+.edu-planet{
+  position:absolute;
+  display:block;
+  width:58px;
+  height:58px;
+  border-radius:50%;
+  transform:translate(-50%,-50%);
+  box-shadow:inset -10px -12px 19px rgba(5,24,48,.34),inset 5px 5px 13px rgba(255,255,255,.58),0 0 0 5px rgba(255,255,255,.62),0 0 24px currentColor;
+}
+.edu-planet::before{
+  content:"";
+  position:absolute;
+  inset:7%;
+  border-radius:50%;
+  opacity:.48;
+  background:
+    radial-gradient(ellipse at 26% 33%,rgba(255,255,255,.48) 0 5%,transparent 24%),
+    radial-gradient(ellipse at 67% 61%,rgba(0,30,65,.35) 0 11%,transparent 28%),
+    radial-gradient(ellipse at 43% 73%,rgba(255,255,255,.24) 0 7%,transparent 20%);
+  mix-blend-mode:screen;
+}
+.edu-planet::after{
+  content:"";
+  position:absolute;
+  left:-22%;
+  top:39%;
+  width:144%;
+  height:25%;
+  border:2px solid rgba(255,255,255,.62);
+  border-left-color:rgba(255,255,255,.15);
+  border-right-color:rgba(255,255,255,.15);
+  border-radius:50%;
+  transform:rotate(-28deg);
+  opacity:.62;
+}
+.edu-planet--btech{
+  left:16%;
+  top:76%;
+  width:54px;
+  height:54px;
+  color:#43c5eb;
+  background:radial-gradient(circle at 31% 26%,#f4ffff 0 3%,#9deaff 9%,#36a9dc 31%,#0871ac 63%,#062c56 100%);
+}
+.edu-planet--mtech{
+  left:20%;
+  top:13%;
+  width:62px;
+  height:62px;
+  color:#efad43;
+  background:radial-gradient(circle at 31% 25%,#fff9df 0 4%,#ffd888 10%,#f3a12f 32%,#b85b12 67%,#582b10 100%);
+}
+.edu-planet--phd{
+  left:83%;
+  top:28%;
+  width:76px;
+  height:76px;
+  color:#a78ae7;
+  background:radial-gradient(circle at 31% 25%,#fff4ff 0 3%,#d9b8ff 9%,#9c61e9 30%,#6439b2 63%,#241b57 100%);
+}
+.edu-planet--phd::after{
+  height:31%;
+  top:36%;
+  border-width:3px;
+  border-color:rgba(208,181,255,.86);
+  box-shadow:0 0 9px rgba(155,111,245,.62);
+}
+.edu-sun{
+  position:absolute;
+  z-index:4;
+  left:50%;
+  top:50%;
+  width:152px;
+  height:152px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:4px;
+  transform:translate(-50%,-50%);
+  border:1px solid #e8bd5c;
+  border-radius:50%;
+  color:#17344e;
+  text-align:center;
+  background:
+    radial-gradient(circle at 38% 28%,#fffdf1 0 9%,#fff0b6 26%,#f8d66d 55%,#e9ae38 78%,#ca8424 100%);
+  box-shadow:0 0 0 8px rgba(244,202,102,.12),0 0 34px rgba(226,171,61,.36),inset 0 0 18px rgba(255,255,255,.72),0 10px 28px rgba(148,110,43,.13);
+  animation:edu-sun-glow 5s ease-in-out infinite;
+}
+.edu-sun-icon{
+  font-size:28px;
+  line-height:1;
+  color:#284d6b;
+}
+.edu-sun strong{
+  font:800 16px/1.12 Manrope,sans-serif;
+  letter-spacing:-.3px;
+}
+.edu-sun small{
+  margin-top:3px;
+  font-size:7px;
+  font-weight:800;
+  letter-spacing:1.2px;
+  color:#80612d;
+}
+@keyframes edu-sun-glow{
+  0%,100%{box-shadow:0 0 0 8px rgba(244,202,102,.12),0 0 34px rgba(226,171,61,.36),inset 0 0 18px rgba(255,255,255,.72),0 10px 28px rgba(148,110,43,.13)}
+  50%{box-shadow:0 0 0 12px rgba(244,202,102,.1),0 0 48px rgba(226,171,61,.46),inset 0 0 22px rgba(255,255,255,.82),0 12px 34px rgba(148,110,43,.16)}
+}
+.edu-card{
+  position:absolute;
+  z-index:6;
+  width:32%;
+  max-width:360px;
+  min-width:280px;
+  display:grid;
+  grid-template-columns:62px minmax(0,1fr);
+  align-items:start;
+  gap:13px;
+  padding:17px 16px;
+  border:1px solid #dce7ee;
+  border-radius:16px;
+  background:rgba(255,255,255,.96);
+  box-shadow:0 12px 32px rgba(17,53,79,.09),0 2px 7px rgba(17,53,79,.035);
+  backdrop-filter:blur(8px);
+  transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease;
+}
+.edu-card:hover{
+  transform:translateY(-4px);
+  border-color:#9cddec;
+  box-shadow:0 18px 38px rgba(17,53,79,.13);
+}
+.edu-card--mtech{left:1.2%;top:2%}
+.edu-card--btech{left:1.2%;bottom:2%}
+.edu-card--phd{right:1.2%;top:8%}
+.edu-card-logo{
+  width:62px;
+  height:62px;
+  display:grid;
+  place-items:center;
+  padding:3px;
+  border:1px solid #edf1f4;
+  border-radius:11px;
+  background:#fff;
+  overflow:hidden;
+}
+.edu-card-logo img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+}
+.edu-card-content{min-width:0}
+.edu-card-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:5px;
+  margin-bottom:7px;
+}
+.edu-period{
+  display:inline-flex;
+  padding:5px 8px;
+  border-radius:6px;
+  color:#087da5;
+  background:#eaf8fc;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:.15px;
+}
+.edu-degree-tag{
+  color:#8394a2;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:1px;
+  text-transform:uppercase;
+}
+.edu-card h3{
+  margin:0 0 5px !important;
+  color:#173a56;
+  font:800 17px/1.28 Manrope,sans-serif;
+}
+.edu-institution{
+  margin:0 !important;
+  color:#35566f !important;
+  font-size:12px;
+  font-weight:700;
+  line-height:1.5 !important;
+}
+.edu-research-title{
+  margin-top:9px;
+  padding-top:8px;
+  border-top:1px solid #e8eef2;
+}
+.edu-research-title b{
+  display:block;
+  margin-bottom:3px;
+  color:#087da5;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:.55px;
+  text-transform:uppercase;
+}
+.edu-research-title p{
+  margin:0 !important;
+  color:#607487 !important;
+  font-size:11px;
+  line-height:1.5 !important;
+}
+@media(max-width:900px){
+  .education-solar-stage{
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+    height:auto;
+    min-height:0;
+    padding:290px 4px 8px;
+    overflow:hidden;
+  }
+  .edu-orbit{
+    top:140px;
+    width:88%;
+    height:245px;
+  }
+  .edu-orbit--middle{width:72%;height:212px}
+  .edu-orbit--inner{width:55%;height:176px}
+  .edu-sun{top:140px;width:124px;height:124px}
+  .edu-sun strong{font-size:14px}
+  .edu-sun-icon{font-size:24px}
+  .edu-card,
+  .edu-card--mtech,
+  .edu-card--btech,
+  .edu-card--phd{
+    position:relative;
+    inset:auto;
+    width:100%;
+    max-width:none;
+    min-width:0;
+  }
+  .edu-card--btech{order:1}
+  .edu-card--mtech{order:2}
+  .edu-card--phd{order:3}
+}
+@media(max-width:440px){
+  .education-solar-stage{padding-top:270px}
+  .edu-card{grid-template-columns:52px minmax(0,1fr);gap:10px;padding:14px 12px}
+  .edu-card-logo{width:52px;height:52px}
+  .edu-card h3{font-size:15px}
+  .edu-research-title p{font-size:10.5px}
+  .edu-card-top{justify-content:flex-start}
+}
+@media(prefers-reduced-motion:reduce){
+  .edu-orbit,.edu-sun{animation:none !important}
+}
