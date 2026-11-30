@@ -27,3 +27,42 @@ function renderCards(id,arr,type){const el=document.getElementById(id);if(!el||!
 function renderVideos(id,arr){const el=document.getElementById(id);if(!el||!arr)return;if(!arr.length){el.innerHTML='<p class="note">Video links will be added through the private admin dashboard.</p>';return}el.innerHTML=arr.map(v=>`<article class="video-card"><a href="${esc(v.url)}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(v.thumbnail||"")}" alt=""><div><b>${esc(v.title)}</b></div></a></article>`).join("")}
 loadData();
 async function loadMetrics(){try{const r=await fetch(DATA_BASE+"openalex-metrics.json");if(!r.ok)return;const m=await r.json();if(m.cited_by_count!=null)document.getElementById("metric-citations").textContent=Number(m.cited_by_count).toLocaleString();if(m.h_index!=null)document.getElementById("metric-hindex").textContent=m.h_index;if(m.i10_index!=null)document.getElementById("metric-i10").textContent=m.i10_index;if(m.updated_at)document.getElementById("metric-updated").textContent="Source: OpenAlex · Updated "+m.updated_at}catch(e){}}loadMetrics();
+
+/* Code 009: accessible Rubik-style photo-cube shuffle on click */
+(function initPhotoCubeShuffle(){
+  const cube = document.querySelector(".cube-stage .photo-cube");
+  if (!cube || cube.dataset.rubikReady === "true") return;
+  cube.dataset.rubikReady = "true";
+  cube.setAttribute("role", "button");
+  cube.setAttribute("tabindex", "0");
+  cube.setAttribute("aria-label", "Shuffle the six-photo cube");
+  cube.setAttribute("title", "Click to shuffle the photo cube");
+
+  let busy = false;
+  const finishShuffle = () => {
+    cube.classList.remove("is-shuffling");
+    busy = false;
+  };
+  const shuffle = () => {
+    if (busy) return;
+    busy = true;
+    /* Stop the continuous CSS rotation so the shuffle can finish cleanly. */
+    cube.style.animation = "none";
+    cube.style.transform = "";
+    cube.classList.remove("is-shuffling");
+    void cube.offsetWidth;
+    cube.classList.add("is-shuffling");
+  };
+  cube.addEventListener("click", shuffle);
+  cube.addEventListener("keydown", event => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      shuffle();
+    }
+  });
+  cube.addEventListener("animationend", event => {
+    if (event.animationName === "cube-rubik-shuffle") finishShuffle();
+  });
+  /* If reduced-motion settings suppress animation events, unlock immediately. */
+  cube.addEventListener("animationcancel", finishShuffle);
+})();
