@@ -268,3 +268,16 @@
 @media(prefers-reduced-motion:reduce){
   .career-card{transition:none}
 }
+
+/* CHRIST University supplied gold emblem */
+.career-logo.christ-logo{
+  padding:6px;
+  background:#071b32;
+  border:1px solid #c9a957;
+}
+.career-logo.christ-logo img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  display:block;
+}
