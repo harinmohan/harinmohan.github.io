@@ -5,12 +5,11 @@ if(document.getElementById("shared-header")) document.getElementById("shared-hea
 if(document.getElementById("shared-footer")) document.getElementById("shared-footer").outerHTML=footer;
 /* Set the active navigation item from the current page URL. */
 function setActiveNavigation(){
-  const currentPath = window.location.pathname.replace(/\\/+$/, "");
-  const currentPage = currentPath.split("/").pop() || "index.html";
+  const currentPage = window.location.pathname.split("/").filter(Boolean).pop() || "index.html";
 
   document.querySelectorAll(".main-nav a").forEach(link=>{
     const target = new URL(link.getAttribute("href"), window.location.href);
-    const targetPage = target.pathname.replace(/\\/+$/, "").split("/").pop() || "index.html";
+    const targetPage = target.pathname.split("/").filter(Boolean).pop() || "index.html";
     const isActive = targetPage === currentPage;
 
     link.classList.toggle("active", isActive);
