@@ -36,11 +36,12 @@ The `/admin` folder contains Decap CMS and a GitHub backend configuration. Befor
 Do not deploy `/admin` as a working editor until OAuth is configured and tested. GitHub Pages is public hosting; a JavaScript password gate is not security.
 
 ## OpenAlex metrics
-1. Identify and verify your OpenAlex author record.
-2. In GitHub repository Settings → Secrets and variables → Actions → Variables, add `OPENALEX_AUTHOR_ID`.
-3. Run the “Refresh OpenAlex metrics” workflow manually once.
-4. Check `data/openalex-metrics.json` and confirm the author match before relying on the metrics.
-The workflow refreshes weekly. Metrics are OpenAlex metrics, not Google Scholar metrics.
+- The metrics workflow resolves the author record using the portfolio owner's ORCID: `0000-0001-6158-5338`.
+- It validates the returned author name and ORCID before updating `data/openalex-metrics.json`.
+- The workflow runs weekly and can also be started manually from GitHub Actions → Refresh OpenAlex metrics → Run workflow.
+- The homepage reads the JSON file and displays OpenAlex citations, h-index and i10-index.
+
+Metrics are OpenAlex indicators, not Google Scholar metrics. OpenAlex records can differ from Google Scholar because coverage and author disambiguation differ.
 
 ## Academic Calendar
 The Google Calendar booking link is set to:

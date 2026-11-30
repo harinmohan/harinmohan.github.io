@@ -1,0 +1,106 @@
+name: Refresh OpenAlex metrics
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/openalex-metrics.yml"
+  workflow_dispatch:
+  schedule:
+    - cron: "17 3 * * 1"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: openalex-metrics
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Fetch and verify OpenAlex author metrics
+        run: |
+          python - <<'PY'
+          import datetime
+          import json
+          import pathlib
+          import re
+          import urllib.request
+
+          ORCID = "0000-0001-6158-5338"
+          API_URL = f"https://api.openalex.org/authors/orcid:{ORCID}?select=id,display_name,display_name_alternatives,orcid,ids,works_count,cited_by_count,summary_stats"
+
+          request = urllib.request.Request(
+              API_URL,
+              headers={"User-Agent": "Code009AcademicPortfolio/1.0 (academic portfolio metrics refresh)"}
+          )
+
+          with urllib.request.urlopen(request, timeout=30) as response:
+              author = json.load(response)
+
+          def normalise(value):
+              return re.sub(r"[^a-z]", "", (value or "").lower())
+
+          author_id = author.get("id", "")
+          if not author_id.startswith("https://openalex.org/A"):
+              raise RuntimeError(f"Unexpected OpenAlex author ID: {author_id!r}")
+
+          ids = author.get("ids") or {}
+          orcid_values = [
+              author.get("orcid"),
+              ids.get("orcid"),
+              *(ids.get("observed_orcids") or [])
+          ]
+          expected_orcid = f"https://orcid.org/{ORCID}"
+          if expected_orcid not in orcid_values:
+              raise RuntimeError("OpenAlex returned a record that does not carry the expected ORCID; metrics were not updated.")
+
+          candidate_names = [
+              author.get("display_name", ""),
+              *(author.get("display_name_alternatives") or [])
+          ]
+          if not any("harin" in normalise(name) and "mohan" in normalise(name) for name in candidate_names):
+              raise RuntimeError(f"OpenAlex author name did not match Harin Mohan: {candidate_names!r}")
+
+          stats = author.get("summary_stats") or {}
+          result = {
+              "source": "OpenAlex",
+              "author_id": author_id.rsplit("/", 1)[-1],
+              "author_name": author.get("display_name"),
+              "orcid": ORCID,
+              "profile_url": author_id,
+              "works_count": author.get("works_count"),
+              "cited_by_count": author.get("cited_by_count"),
+              "h_index": stats.get("h_index"),
+              "i10_index": stats.get("i10_index"),
+              "updated_at": datetime.datetime.now(datetime.timezone.utc).date().isoformat()
+          }
+
+          if result["cited_by_count"] is None or result["h_index"] is None or result["i10_index"] is None:
+              raise RuntimeError(f"OpenAlex author record is missing one or more expected metrics: {result!r}")
+
+          pathlib.Path("data/openalex-metrics.json").write_text(
+              json.dumps(result, indent=2, ensure_ascii=False) + "\n",
+              encoding="utf-8"
+          )
+          print(json.dumps(result, indent=2, ensure_ascii=False))
+          PY
+
+      - name: Commit refreshed metrics
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/openalex-metrics.json
+          if git diff --cached --quiet; then
+            echo "OpenAlex metrics are already current; no commit is needed."
+          else
+            git commit -m "Refresh OpenAlex research metrics"
+            git push
+          fi
