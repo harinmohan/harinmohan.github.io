@@ -46,9 +46,8 @@ async function loadMetrics(){try{const r=await fetch(DATA_BASE+"openalex-metrics
   const shuffle = () => {
     if (busy) return;
     busy = true;
-    /* Stop the continuous CSS rotation so the shuffle can finish cleanly. */
-    cube.style.animation = "none";
-    cube.style.transform = "";
+    /* Remove and re-add the class to restart the shuffle animation.
+       Do not set an inline animation:none: that would override the CSS animation. */
     cube.classList.remove("is-shuffling");
     void cube.offsetWidth;
     cube.classList.add("is-shuffling");
