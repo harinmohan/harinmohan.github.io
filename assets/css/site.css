@@ -26,19 +26,30 @@
 }
 
 
-/* Code 009: clickable Rubik-style photo-cube shuffle */
-.photo-cube.is-shuffling {
-  animation: cube-rubik-shuffle 1.65s cubic-bezier(.22,.78,.25,1) both !important;
+
+/* Code 009: reliable click-to-shuffle interaction */
+.photo-cube {
+  cursor: pointer;
+}
+.photo-cube[role="button"]:focus-visible {
+  outline: 3px solid var(--cyan);
+  outline-offset: 12px;
+}
+.cube-stage .photo-cube.is-shuffling {
+  animation: code009-cube-click-shuffle 1.6s cubic-bezier(.22,.78,.25,1) both !important;
   animation-play-state: running !important;
 }
-.cube-stage:hover .photo-cube.is-shuffling { animation-play-state: running !important; }
-.photo-cube[role="button"] { cursor: pointer; }
-.photo-cube:focus-visible { outline: 3px solid #54d7f2; outline-offset: 12px; }
-@keyframes cube-rubik-shuffle {
-  0%   { transform: rotateX(-18deg) rotateY(0deg) rotateZ(0deg); }
-  18%  { transform: rotateX(82deg) rotateY(105deg) rotateZ(28deg); }
-  38%  { transform: rotateX(205deg) rotateY(245deg) rotateZ(-24deg); }
-  58%  { transform: rotateX(325deg) rotateY(395deg) rotateZ(18deg); }
-  78%  { transform: rotateX(420deg) rotateY(510deg) rotateZ(-12deg); }
-  100% { transform: rotateX(522deg) rotateY(630deg) rotateZ(0deg); }
+.cube-stage:hover .photo-cube.is-shuffling {
+  animation-play-state: running !important;
+}
+@keyframes code009-cube-click-shuffle {
+  0%   { transform: rotateX(-18deg) rotateY(0deg) rotateZ(0deg) scale(1); }
+  18%  { transform: rotateX(82deg) rotateY(105deg) rotateZ(28deg) scale(1.04); }
+  38%  { transform: rotateX(205deg) rotateY(245deg) rotateZ(-24deg) scale(.97); }
+  58%  { transform: rotateX(325deg) rotateY(395deg) rotateZ(18deg) scale(1.05); }
+  78%  { transform: rotateX(420deg) rotateY(510deg) rotateZ(-12deg) scale(1.02); }
+  100% { transform: rotateX(522deg) rotateY(630deg) rotateZ(0deg) scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cube-stage .photo-cube.is-shuffling { animation-duration: .01ms !important; }
 }
