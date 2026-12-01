@@ -606,3 +606,28 @@
 @media(prefers-reduced-motion:reduce){
   .edu-orbit,.edu-sun{animation:none !important}
 }
+
+
+/* Code 009: keep the full name on one line in the Home hero */
+.hero-copy{max-width:720px}
+.hero h1{
+  font-size:clamp(32px,3.8vw,58px);
+  letter-spacing:-2.2px;
+  white-space:nowrap;
+}
+@media(max-width:1050px){
+  .hero{grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr)}
+  .hero-copy{max-width:none}
+  .hero h1{
+    font-size:clamp(29px,4vw,48px);
+    letter-spacing:-1.8px;
+  }
+}
+@media(max-width:760px){
+  .hero{grid-template-columns:1fr}
+  .hero h1{
+    font-size:clamp(24px,7.5vw,38px);
+    letter-spacing:-1.2px;
+    white-space:nowrap;
+  }
+}
