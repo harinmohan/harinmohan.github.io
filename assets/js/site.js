@@ -88,3 +88,58 @@ async function loadMetrics(){try{const r=await fetch(DATA_BASE+"openalex-metrics
     }
   });
 })();
+
+
+/* Code 009 — accessible looping typewriter for the Home hero */
+(function initHeroTypewriter(){
+  const heading=document.querySelector(".hero-typewriter");
+  const output=heading?.querySelector(".typewriter-text");
+  if(!heading||!output) return;
+
+  const phrases=[
+    "Assistant Professor",
+    "Electrical Engineering",
+    "Researcher",
+    "TKM College of Engineering",
+    "Kollam, Kerala"
+  ];
+
+  const reducedMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(reducedMotion){
+    output.textContent=phrases[0];
+    const cursor=heading.querySelector(".typewriter-cursor");
+    if(cursor) cursor.hidden=true;
+    return;
+  }
+
+  let phraseIndex=0;
+  let characterIndex=0;
+  let deleting=false;
+
+  function step(){
+    const phrase=phrases[phraseIndex];
+    if(!deleting){
+      characterIndex+=1;
+      output.textContent=phrase.slice(0,characterIndex);
+      if(characterIndex>=phrase.length){
+        deleting=true;
+        window.setTimeout(step,1500);
+        return;
+      }
+      window.setTimeout(step,78);
+      return;
+    }
+
+    characterIndex-=1;
+    output.textContent=phrase.slice(0,characterIndex);
+    if(characterIndex<=0){
+      deleting=false;
+      phraseIndex=(phraseIndex+1)%phrases.length;
+      window.setTimeout(step,380);
+      return;
+    }
+    window.setTimeout(step,38);
+  }
+
+  step();
+})();

@@ -631,3 +631,53 @@
     white-space:nowrap;
   }
 }
+
+
+/* Code 009 — looping typewriter role and affiliation in the Home hero */
+.hero-copy .hero-typewriter{
+  display:flex;
+  align-items:baseline;
+  width:100%;
+  min-height:1.45em;
+  margin:0 0 8px;
+  overflow:visible;
+  white-space:nowrap;
+  color:#f4f9fd;
+  font:700 clamp(19px,2.05vw,24px)/1.35 Manrope,sans-serif;
+  letter-spacing:-.35px;
+}
+.hero-typewriter .typewriter-text{
+  display:inline-block;
+  min-width:0;
+  white-space:nowrap;
+}
+.hero-typewriter .typewriter-cursor{
+  display:inline-block;
+  flex:0 0 2px;
+  width:2px;
+  height:1.05em;
+  margin-left:4px;
+  transform:translateY(.12em);
+  background:#42d5f4;
+  box-shadow:0 0 9px rgba(66,213,244,.45);
+  animation:hero-type-caret .8s steps(1,end) infinite;
+}
+@keyframes hero-type-caret{
+  0%,49%{opacity:1}
+  50%,100%{opacity:0}
+}
+@media(max-width:1050px){
+  .hero-copy .hero-typewriter{
+    font-size:clamp(17px,2.1vw,21px);
+    letter-spacing:-.3px;
+  }
+}
+@media(max-width:760px){
+  .hero-copy .hero-typewriter{
+    font-size:clamp(14px,4.4vw,19px);
+    letter-spacing:-.25px;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-typewriter .typewriter-cursor{animation:none;opacity:1}
+}
