@@ -681,3 +681,7 @@
 @media(prefers-reduced-motion:reduce){
   .hero-typewriter .typewriter-cursor{animation:none;opacity:1}
 }
+.hero-typewriter.is-between-phrases .typewriter-cursor{
+  animation:none;
+  opacity:1;
+}
