@@ -97,7 +97,7 @@ function renderTeachingCourses(id,arr){
     const sortedGroups=[...groups.entries()].sort((a,b)=>{
       const [ay,as]=a[0].split("|");
       const [by,bs]=b[0].split("|");
-      return ay.localeCompare(by)||((semesterOrder[as]||99)-(semesterOrder[bs]||99));
+      return by.localeCompare(ay)||((semesterOrder[bs]||0)-(semesterOrder[as]||0));
     });
 
     root.innerHTML=sortedGroups.map(([key,items])=>{
