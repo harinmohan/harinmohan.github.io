@@ -25,7 +25,7 @@ async function loadData(){try{const r=await fetch(DATA_BASE+"site-content.json")
   renderCards("rnd-list",d.researchProjects,"project");renderTable("grants-list",d.grants,["year","title","fundingAgency","role","status","amount","duration"]);renderTable("students-list",d.students,["degree","title","year","status","role"]);
   renderList("publication-list",d.publications,p=>`<b>${esc(p.title)}</b> (${esc(p.year)}). ${esc(p.venue||"")} ${p.doi?`<a target="_blank" rel="noopener" href="https://doi.org/${encodeURIComponent(p.doi)}">DOI ↗</a>`:""}`);
   renderList("patent-list",d.patents,p=>`<b>${esc(p.title)}</b> — ${esc(p.type||"Patent")} · ${esc(p.year)} ${p.number?`· ${esc(p.number)}`:""} ${p.status?`· ${esc(p.status)}`:""}`);
-  renderTable("courses-list",d.courses,["programme","code","subject","semester","academicYear","ltp"]);
+  renderTeachingCourses("courses-list",d.courses);
   renderCards("talks-list",d.talks,"talk");renderVideos("videos-list",d.videos);
   renderList("awards-list",d.awards,x=>`<b>${esc(x.title)}</b> · ${esc(x.year)} ${esc(x.description||"")}`);
   renderList("administrative-list",d.administrative,x=>`<b>${esc(x.role)}</b> · ${esc(x.organisation||"")} · ${esc(x.period||"")}<br>${esc(x.description||"")}`);
@@ -37,6 +37,107 @@ async function loadData(){try{const r=await fetch(DATA_BASE+"site-content.json")
 function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function renderList(id,arr,fn){const el=document.getElementById(id);if(!el||!arr)return;el.innerHTML=arr.map(x=>`<li>${fn(x)}</li>`).join("")}
 function renderTable(id,arr,keys){const el=document.getElementById(id);if(!el||!arr)return;if(!arr.length){el.innerHTML='<p class="note">Records will be added through the private admin dashboard.</p>';return}el.innerHTML=`<div class="table-wrap"><table><thead><tr>${keys.map(k=>`<th>${esc(k.replace(/[A-Z]/g,m=>" "+m).replace(/^./,m=>m.toUpperCase()))}</th>`).join("")}</tr></thead><tbody>${arr.map(x=>`<tr>${keys.map(k=>`<td>${esc(x[k]||"—")}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`}
+
+function renderTeachingCourses(id,arr){
+  const root=document.getElementById(id);
+  if(!root)return;
+  const courses=Array.isArray(arr)?arr:[];
+  const stats=document.getElementById("course-stats");
+  const search=document.getElementById("course-search");
+  const yearFilter=document.getElementById("course-year-filter");
+  const programmeFilter=document.getElementById("course-programme-filter");
+  const typeFilter=document.getElementById("course-type-filter");
+  const count=document.getElementById("course-results-count");
+  const reset=document.getElementById("course-reset-filters");
+  if(!courses.length){
+    root.innerHTML='<p class="note">Course records will be added here.</p>';
+    return;
+  }
+
+  const batchSizes=new Map();
+  courses.forEach(c=>batchSizes.set(c.batch,Number(c.students)||0));
+  const totalBatchStrength=[...batchSizes.values()].reduce((sum,n)=>sum+n,0);
+  const uniqueCodes=new Set(courses.map(c=>c.code)).size;
+
+  if(stats){
+    stats.innerHTML=
+      '<article class="course-stat"><span class="course-stat-value">'+batchSizes.size+'</span><span class="course-stat-label">Batches taught</span></article>'+
+      '<article class="course-stat"><span class="course-stat-value">'+uniqueCodes+'</span><span class="course-stat-label">Distinct course codes</span></article>'+
+      '<article class="course-stat course-stat--wide"><span class="course-stat-value">'+totalBatchStrength.toLocaleString()+'</span><span class="course-stat-label">Students across listed batches</span></article>';
+  }
+
+  const semesterOrder={"IVth Semester":4,"Vth Semester":5,"VIth Semester":6,"VIIth Semester":7};
+  function applyFilters(){
+    const query=(search?.value||"").trim().toLowerCase();
+    const year=yearFilter?.value||"";
+    const programme=programmeFilter?.value||"";
+    const type=typeFilter?.value||"";
+
+    const filtered=courses.filter(c=>{
+      const searchable=[c.code,c.subject,c.batch,c.programme,c.semester,c.academicYear,c.type].join(" ").toLowerCase();
+      return (!query||searchable.includes(query)) &&
+        (!year||c.academicYear===year) &&
+        (!programme||c.programme===programme) &&
+        (!type||c.type===type);
+    });
+
+    if(count)count.textContent='Showing '+filtered.length+' of '+courses.length+' teaching assignments';
+    if(!filtered.length){
+      root.innerHTML='<div class="course-empty"><span>⌕</span><b>No matching courses</b><p>Try another search or reset the filters.</p></div>';
+      return;
+    }
+
+    const groups=new Map();
+    filtered.forEach(c=>{
+      const key=c.academicYear+"|"+c.semester;
+      if(!groups.has(key))groups.set(key,[]);
+      groups.get(key).push(c);
+    });
+
+    const sortedGroups=[...groups.entries()].sort((a,b)=>{
+      const [ay,as]=a[0].split("|");
+      const [by,bs]=b[0].split("|");
+      return ay.localeCompare(by)||((semesterOrder[as]||99)-(semesterOrder[bs]||99));
+    });
+
+    root.innerHTML=sortedGroups.map(([key,items])=>{
+      const [academicYear,semester]=key.split("|");
+      const displayYear=academicYear.replace("-", "–");
+      const cards=items.map(c=>{
+        const typeClass=(c.type||"Theory").toLowerCase();
+        return '<article class="course-card">'+
+          '<div class="course-card-top"><span class="course-code">'+esc(c.code)+'</span><span class="course-type course-type--'+esc(typeClass)+'">'+esc(c.type)+'</span></div>'+
+          '<h3>'+esc(c.subject)+'</h3>'+
+          '<div class="course-card-details"><span class="course-programme">'+esc(c.programme)+' programme</span><span><b>Batch</b> '+esc(c.batch)+'</span><span><b>Batch strength</b> '+esc(c.students)+'</span></div>'+
+          '</article>';
+      }).join("");
+
+      return '<section class="course-semester-group" aria-label="'+esc(semester)+' · '+esc(displayYear)+'">'+
+        '<div class="course-group-heading"><div><span class="course-group-kicker">'+esc(displayYear)+'</span><h3>'+esc(semester)+'</h3></div><span class="course-group-count">'+items.length+' '+(items.length===1?"course":"courses")+'</span></div>'+
+        '<div class="course-card-grid">'+cards+'</div>'+
+        '</section>';
+    }).join("");
+  }
+
+  [search,yearFilter,programmeFilter,typeFilter].forEach(control=>{
+    if(!control||control.dataset.courseFilterReady==="true")return;
+    control.dataset.courseFilterReady="true";
+    control.addEventListener(control===search?"input":"change",applyFilters);
+  });
+
+  if(reset&&!reset.dataset.courseResetReady){
+    reset.dataset.courseResetReady="true";
+    reset.addEventListener("click",()=>{
+      if(search)search.value="";
+      if(yearFilter)yearFilter.value="";
+      if(programmeFilter)programmeFilter.value="";
+      if(typeFilter)typeFilter.value="";
+      applyFilters();
+    });
+  }
+  applyFilters();
+}
+
 function renderCards(id,arr,type){const el=document.getElementById(id);if(!el||!arr)return;if(!arr.length){el.innerHTML='<p class="note">Records will be added through the private admin dashboard.</p>';return}el.innerHTML=arr.map(x=>`<article class="record-card"><h3>${esc(x.title||x.name||"")}</h3>${x.image?`<img src="${esc(x.image)}" alt="${esc(x.title||"Project image")}" loading="lazy">`:""}<p>${esc(x.description||"")}</p>${x.links?x.links.map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label||"Related link")} ↗</a> `).join(""):""}</article>`).join("")}
 function renderVideos(id,arr){const el=document.getElementById(id);if(!el||!arr)return;if(!arr.length){el.innerHTML='<p class="note">Video links will be added through the private admin dashboard.</p>';return}el.innerHTML=arr.map(v=>`<article class="video-card"><a href="${esc(v.url)}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(v.thumbnail||"")}" alt=""><div><b>${esc(v.title)}</b></div></a></article>`).join("")}
 loadData();

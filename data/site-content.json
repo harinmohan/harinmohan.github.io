@@ -82,12 +82,123 @@
       "status": "Design"
     }
   ],
-  "courses": [],
+  "courses": [
+    {
+      "academicYear": "2025-26",
+      "semester": "VIth Semester",
+      "batch": "EEE 2K23B",
+      "programme": "EEE",
+      "students": 73,
+      "code": "23EEE674",
+      "subject": "Electric Drives and Control",
+      "type": "Theory"
+    },
+    {
+      "academicYear": "2025-26",
+      "semester": "VIth Semester",
+      "batch": "EEE 2K23B",
+      "programme": "EEE",
+      "students": 73,
+      "code": "23EEP504",
+      "subject": "AC Machines",
+      "type": "Theory"
+    },
+    {
+      "academicYear": "2025-26",
+      "semester": "VIth Semester",
+      "batch": "EEE 2K23B",
+      "programme": "EEE",
+      "students": 73,
+      "code": "23EEP504(B)",
+      "subject": "AC Machines (Practical)",
+      "type": "Practical"
+    },
+    {
+      "academicYear": "2025-26",
+      "semester": "VIIth Semester",
+      "batch": "EEE 2K22 B",
+      "programme": "EEE",
+      "students": 20,
+      "code": "22EEE702.1",
+      "subject": "Electric Drives",
+      "type": "Theory"
+    },
+    {
+      "academicYear": "2025-26",
+      "semester": "VIIth Semester",
+      "batch": "EL 2K22",
+      "programme": "EL",
+      "students": 6,
+      "code": "22ERE702.7",
+      "subject": "Electric Drives",
+      "type": "Theory"
+    },
+    {
+      "academicYear": "2025-26",
+      "semester": "VIIth Semester",
+      "batch": "EEE 2K22 A",
+      "programme": "EEE",
+      "students": 18,
+      "code": "22EEE702.1",
+      "subject": "Electric Drives",
+      "type": "Theory"
+    },
+    {
+      "academicYear": "2025-26",
+      "semester": "Vth Semester",
+      "batch": "ME 2K23B",
+      "programme": "ME",
+      "students": 71,
+      "code": "23EEM510",
+      "subject": "Battery Technology",
+      "type": "Theory"
+    },
+    {
+      "academicYear": "2025-26",
+      "semester": "VIth Semester",
+      "batch": "EEE 2K23A",
+      "programme": "EEE",
+      "students": 70,
+      "code": "23EES606",
+      "subject": "Seminar (Practical)",
+      "type": "Seminar"
+    },
+    {
+      "academicYear": "2025-26",
+      "semester": "VIth Semester",
+      "batch": "EEE 2K23A",
+      "programme": "EEE",
+      "students": 70,
+      "code": "23EEE674",
+      "subject": "Electric Drives and Control",
+      "type": "Theory"
+    },
+    {
+      "academicYear": "2025-26",
+      "semester": "IVth Semester",
+      "batch": "EEE 2K24A",
+      "programme": "EEE",
+      "students": 74,
+      "code": "24EEH409",
+      "subject": "Network Analysis and Synthesis",
+      "type": "Theory"
+    },
+    {
+      "academicYear": "2026-27",
+      "semester": "VIIth Semester",
+      "batch": "EL 2K23",
+      "programme": "EL",
+      "students": 68,
+      "code": "23ERE743",
+      "subject": "Machine Learning for Smart Grid",
+      "type": "Theory"
+    }
+  ],
   "talks": [],
   "videos": [],
   "awards": [
     {
-      "title": "Best Paper Award \u2014 Second International Conference on Power, Control and Computing Technologies (ICPC2T)",
+      "title": "Best Paper Award — Second International Conference on Power, Control and Computing Technologies (ICPC2T)",
       "year": "2022"
     }
   ],

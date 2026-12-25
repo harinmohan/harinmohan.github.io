@@ -11,4 +11,52 @@
     <a href="calendar.html">Academic Calendar</a>
   </nav>
   <a class="header-contact" href="mailto:harinmm@tkmce.ac.in">Contact ↗</a>
-</header><main class="page-shell"><header class="page-hero"><p class="eyebrow">TEACHING · TALKS · OUTREACH</p><h1>Teaching &amp; Outreach</h1><p>Courses, invited talks, academic engagement and learning resources.</p></header><nav class="subnav"><a href="#courses">Courses Handled</a><a href="#talks">Seminars &amp; Talks</a><a href="#videos">YouTube Videos</a></nav><section class="content-section" id="courses"><h2>Courses Handled</h2><div id="courses-list"></div></section><section class="content-section" id="talks"><h2>Seminars &amp; Talks</h2><div id="talks-list" class="record-grid"></div></section><section class="content-section" id="videos"><h2>YouTube Videos</h2><div id="videos-list" class="video-grid"></div></section></main><footer class="site-footer"><span>© <span id="year"></span> Dr. Harin M. Mohan</span><span>Academic Portfolio · Electrical Engineering</span><a href="mailto:harinmm@tkmce.ac.in">Contact</a></footer><script src="assets/js/site.js"></script></body></html>
+</header><main class="page-shell"><header class="page-hero"><p class="eyebrow">TEACHING · TALKS · OUTREACH</p><h1>Teaching &amp; Outreach</h1><p>Courses, invited talks, academic engagement and learning resources.</p></header><nav class="subnav"><a href="#courses">Courses Handled</a><a href="#talks">Seminars &amp; Talks</a><a href="#videos">YouTube Videos</a></nav><section class="content-section courses-section" id="courses">
+  <div class="courses-heading">
+    <div>
+      <p class="eyebrow">TEACHING PORTFOLIO</p>
+      <h2>Courses Handled</h2>
+      <p>Subjects taught across undergraduate and postgraduate programmes.</p>
+    </div>
+    <span class="courses-heading-mark" aria-hidden="true">01 / TEACHING</span>
+  </div>
+  <div id="course-stats" class="course-stats" aria-label="Teaching summary"></div>
+  <div class="course-toolbar" aria-label="Filter courses">
+    <label class="course-search-field">
+      <span>Search courses</span>
+      <input id="course-search" type="search" placeholder="Search by course code, title or batch…" autocomplete="off">
+    </label>
+    <label>
+      <span>Academic year</span>
+      <select id="course-year-filter">
+        <option value="">All years</option>
+        <option value="2025-26">2025–26</option>
+        <option value="2026-27">2026–27</option>
+      </select>
+    </label>
+    <label>
+      <span>Programme</span>
+      <select id="course-programme-filter">
+        <option value="">All programmes</option>
+        <option value="EEE">EEE</option>
+        <option value="EL">EL</option>
+        <option value="ME">ME</option>
+      </select>
+    </label>
+    <label>
+      <span>Course type</span>
+      <select id="course-type-filter">
+        <option value="">All types</option>
+        <option value="Theory">Theory</option>
+        <option value="Practical">Practical</option>
+        <option value="Seminar">Seminar</option>
+      </select>
+    </label>
+  </div>
+  <div class="course-results-line">
+    <span id="course-results-count" role="status" aria-live="polite"></span>
+    <button id="course-reset-filters" class="course-reset" type="button">Reset filters ↺</button>
+  </div>
+  <div id="courses-list" class="course-groups"></div>
+  <p class="course-data-note">Student strength refers to the batch size recorded in the source class list, not an individual subject enrolment figure.</p>
+</section><section class="content-section" id="talks"><h2>Seminars &amp; Talks</h2><div id="talks-list" class="record-grid"></div></section><section class="content-section" id="videos"><h2>YouTube Videos</h2><div id="videos-list" class="video-grid"></div></section></main><footer class="site-footer"><span>© <span id="year"></span> Dr. Harin M. Mohan</span><span>Academic Portfolio · Electrical Engineering</span><a href="mailto:harinmm@tkmce.ac.in">Contact</a></footer><script src="assets/js/site.js"></script></body></html>
