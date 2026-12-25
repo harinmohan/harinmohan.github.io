@@ -58,7 +58,6 @@ function renderTeachingCourses(id,arr){
   courses.forEach(c=>batchSizes.set(c.batch,Number(c.students)||0));
   const totalBatchStrength=[...batchSizes.values()].reduce((sum,n)=>sum+n,0);
   const uniqueCodes=new Set(courses.map(c=>c.code)).size;
-
   if(stats){
     stats.innerHTML=
       '<article class="course-stat"><span class="course-stat-value">'+batchSizes.size+'</span><span class="course-stat-label">Batches taught</span></article>'+
@@ -66,7 +65,30 @@ function renderTeachingCourses(id,arr){
       '<article class="course-stat course-stat--wide"><span class="course-stat-value">'+totalBatchStrength.toLocaleString()+'</span><span class="course-stat-label">Students across listed batches</span></article>';
   }
 
-  const semesterOrder={"Ist Semester":1,"IVth Semester":4,"Vth Semester":5,"VIth Semester":6,"VIIth Semester":7};
+  function semesterNumber(label){
+    const text=String(label||"").trim().toLowerCase();
+    if(text.startsWith("ist"))return 1;
+    const match=text.match(/^([ivxlcdm]+)/i);
+    if(!match)return 0;
+    const values={i:1,v:5,x:10,l:50,c:100,d:500,m:1000};
+    let total=0,previous=0;
+    for(let i=match[1].length-1;i>=0;i--){
+      const value=values[match[1][i].toLowerCase()]||0;
+      total+=value<previous?-value:value;
+      previous=Math.max(previous,value);
+    }
+    return total;
+  }
+
+  function compareCoursesNewestFirst(a,b){
+    const aSem=semesterNumber(a.semester);
+    const bSem=semesterNumber(b.semester);
+    const aOdd=aSem%2===1;
+    const bOdd=bSem%2===1;
+    if(aOdd!==bOdd)return aOdd?-1:1;
+    return bSem-aSem;
+  }
+
   function applyFilters(){
     const query=(search?.value||"").trim().toLowerCase();
     const year=yearFilter?.value||"";
@@ -89,31 +111,27 @@ function renderTeachingCourses(id,arr){
 
     const groups=new Map();
     filtered.forEach(c=>{
-      const key=c.academicYear+"|"+c.semester;
+      const key=c.academicYear||"Academic year not specified";
       if(!groups.has(key))groups.set(key,[]);
       groups.get(key).push(c);
     });
 
-    const sortedGroups=[...groups.entries()].sort((a,b)=>{
-      const [ay,as]=a[0].split("|");
-      const [by,bs]=b[0].split("|");
-      return by.localeCompare(ay)||((semesterOrder[bs]||0)-(semesterOrder[as]||0));
-    });
-
-    root.innerHTML=sortedGroups.map(([key,items])=>{
-      const [academicYear,semester]=key.split("|");
+    const sortedYears=[...groups.entries()].sort((a,b)=>b[0].localeCompare(a[0]));
+    root.innerHTML=sortedYears.map(([academicYear,items])=>{
       const displayYear=academicYear.replace("-", "–");
-      const cards=items.map(c=>{
+      const sortedItems=[...items].sort(compareCoursesNewestFirst);
+      const cards=sortedItems.map(c=>{
         const typeClass=(c.type||"Theory").toLowerCase();
         return '<article class="course-card">'+
           '<div class="course-card-top"><span class="course-code">'+esc(c.code)+'</span><span class="course-type course-type--'+esc(typeClass)+'">'+esc(c.type)+'</span></div>'+
           '<h3>'+esc(c.subject)+'</h3>'+
+          '<span class="course-semester-label">'+esc(c.semester)+'</span>'+
           '<div class="course-card-details"><span class="course-programme">'+esc(c.programme)+' programme</span><span><b>Batch</b> '+esc(c.batch)+'</span><span><b>Batch strength</b> '+esc(c.students)+'</span></div>'+
           '</article>';
       }).join("");
 
-      return '<section class="course-semester-group" aria-label="'+esc(semester)+' · '+esc(displayYear)+'">'+
-        '<div class="course-group-heading"><div><span class="course-group-kicker">'+esc(displayYear)+'</span><h3>'+esc(semester)+'</h3></div><span class="course-group-count">'+items.length+' '+(items.length===1?"course":"courses")+'</span></div>'+
+      return '<section class="course-semester-group" aria-label="Academic year '+esc(displayYear)+'">'+
+        '<div class="course-group-heading"><h3>'+esc(displayYear)+'</h3><span class="course-group-count">'+items.length+' '+(items.length===1?"teaching assignment":"teaching assignments")+'</span></div>'+
         '<div class="course-card-grid">'+cards+'</div>'+
         '</section>';
     }).join("");
@@ -124,7 +142,6 @@ function renderTeachingCourses(id,arr){
     control.dataset.courseFilterReady="true";
     control.addEventListener(control===search?"input":"change",applyFilters);
   });
-
   if(reset&&!reset.dataset.courseResetReady){
     reset.dataset.courseResetReady="true";
     reset.addEventListener("click",()=>{
