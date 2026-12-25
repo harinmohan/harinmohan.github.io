@@ -583,3 +583,40 @@
   .education-timeline-controls .education-timeline{scroll-behavior:auto}
   .education-timeline-arrow{transition:none}
 }
+
+
+/* Education timeline: keep the track continuous outside the scrolling viewport */
+.education-timeline-controls{
+  position:relative;
+  isolation:isolate;
+  margin:8px auto 38px;
+}
+.education-timeline-controls::before{
+  content:"";
+  position:absolute;
+  z-index:0;
+  left:21px;
+  right:21px;
+  top:50%;
+  height:2px;
+  border-radius:2px;
+  transform:translateY(-50%);
+  background:linear-gradient(90deg,transparent 0%,#54d7f2 3%,#54d7f2 97%,transparent 100%);
+  box-shadow:0 0 8px rgba(84,215,242,.24);
+  pointer-events:none;
+}
+.education-timeline-controls .education-timeline{
+  position:relative;
+  z-index:1;
+  margin:0;
+}
+.education-timeline::before{display:none}
+.education-timeline .education-card{
+  min-height:335px;
+}
+@media(max-width:760px){
+  .education-timeline-controls::before{
+    left:17px;
+    right:17px;
+  }
+}
