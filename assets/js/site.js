@@ -83,9 +83,9 @@ function renderTeachingCourses(id,arr){
   function compareCoursesNewestFirst(a,b){
     const aSem=semesterNumber(a.semester);
     const bSem=semesterNumber(b.semester);
-    const aOdd=aSem%2===1;
-    const bOdd=bSem%2===1;
-    if(aOdd!==bOdd)return aOdd?-1:1;
+    const aEven=aSem%2===0;
+    const bEven=bSem%2===0;
+    if(aEven!==bEven)return aEven?-1:1;
     return bSem-aSem;
   }
 
