@@ -122,7 +122,8 @@ function renderTeachingCourses(id,arr){
       const sortedItems=[...items].sort(compareCoursesNewestFirst);
       const cards=sortedItems.map(c=>{
         const typeClass=(c.type||"Theory").toLowerCase();
-        return '<article class="course-card">'+
+        const semesterTone=semesterNumber(c.semester)%2===1?"course-card--odd":"course-card--even";
+        return '<article class="course-card '+semesterTone+'">'+
           '<div class="course-card-top"><span class="course-code">'+esc(c.code)+'</span><span class="course-type course-type--'+esc(typeClass)+'">'+esc(c.type)+'</span></div>'+
           '<h3>'+esc(c.subject)+'</h3>'+
           '<span class="course-semester-label">'+esc(c.semester)+'</span>'+

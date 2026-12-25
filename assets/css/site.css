@@ -762,3 +762,12 @@
 @media(max-width:600px){
   .course-semester-label{font-size:10px}
 }
+
+
+/* Odd/even semester accent colours for course cards */
+.course-card--odd::before{
+  background:#d95757;
+}
+.course-card--even::before{
+  background:#2ca56f;
+}
