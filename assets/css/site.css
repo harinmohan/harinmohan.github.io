@@ -620,3 +620,45 @@
     right:17px;
   }
 }
+
+ 
+/* Code 009 — fixed back-to-top control on every page */
+.back-to-top{
+  position:fixed;
+  right:28px;
+  bottom:28px;
+  z-index:1000;
+  display:grid;
+  place-items:center;
+  width:48px;
+  height:48px;
+  padding:0 0 4px;
+  border:1px solid rgba(84,215,242,.62);
+  border-radius:50%;
+  background:linear-gradient(145deg,#123d5a,#071b32);
+  color:#fff;
+  box-shadow:0 8px 24px rgba(5,28,49,.22),0 0 0 5px rgba(84,215,242,.12);
+  font:600 29px/1 Arial,sans-serif;
+  cursor:pointer;
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+  transform:translateY(10px);
+  transition:opacity .22s ease,visibility .22s ease,transform .22s ease,background .22s ease,box-shadow .22s ease;
+}
+.back-to-top.is-visible{
+  opacity:1;
+  visibility:visible;
+  pointer-events:auto;
+  transform:translateY(0);
+}
+.back-to-top:hover{
+  background:linear-gradient(145deg,#087da5,#0b5278);
+  box-shadow:0 10px 28px rgba(5,28,49,.28),0 0 0 7px rgba(84,215,242,.17);
+  transform:translateY(-3px);
+}
+.back-to-top:focus-visible{outline:3px solid #54d7f2;outline-offset:4px}
+@media(max-width:600px){
+  .back-to-top{right:17px;bottom:18px;width:43px;height:43px;font-size:26px}
+}
+@media(prefers-reduced-motion:reduce){.back-to-top{transition:none}}
