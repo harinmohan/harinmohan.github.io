@@ -55,58 +55,67 @@
 }
 
 
-/* Code 009 — central academic career timeline */
+/* Code 009 — horizontal alternating career and education timelines */
 .career-intro{
   max-width:760px;
-  margin:0 0 30px;
+  margin:0 0 24px;
   color:var(--muted);
   line-height:1.7;
   font-size:14px;
 }
 .career-timeline{
+  --timeline-columns:5;
   position:relative;
-  display:flex;
-  flex-direction:column;
-  gap:28px;
-  max-width:1120px;
-  margin:8px auto 16px;
-  padding:8px 0;
+  display:grid;
+  grid-template-columns:repeat(var(--timeline-columns),minmax(205px,1fr));
+  gap:14px;
+  max-width:1220px;
+  margin:8px auto 38px;
+  padding:12px 4px 18px;
+  overflow-x:auto;
+  overflow-y:hidden;
+  scroll-snap-type:x proximity;
+  scrollbar-width:thin;
+  scrollbar-color:#9acbd8 #edf3f6;
 }
 .career-timeline::before{
   content:"";
   position:absolute;
-  top:12px;
-  bottom:12px;
-  left:50%;
-  width:2px;
-  transform:translateX(-50%);
+  z-index:0;
+  top:50%;
+  left:4px;
+  right:4px;
+  height:2px;
   border-radius:2px;
-  background:linear-gradient(to bottom,transparent,#54d7f2 5%,#54d7f2 95%,transparent);
-  opacity:.9;
+  background:linear-gradient(90deg,transparent,#54d7f2 5%,#54d7f2 95%,transparent);
+  transform:translateY(-50%);
+  pointer-events:none;
 }
 .career-item{
   position:relative;
+  z-index:1;
   display:grid;
-  grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr);
-  align-items:center;
+  grid-template-rows:minmax(220px,1fr) 28px minmax(220px,1fr);
+  align-self:stretch;
   min-width:0;
+  scroll-snap-align:start;
 }
 .career-card{
-  grid-column:1;
-  grid-row:1;
   position:relative;
-  display:grid;
-  grid-template-columns:68px minmax(0,1fr);
-  gap:16px;
-  align-items:start;
-  padding:20px;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:12px;
+  min-width:0;
+  padding:17px 16px;
   border:1px solid var(--line);
   border-radius:14px;
   background:linear-gradient(145deg,#fff 0%,#f8fbfd 100%);
   box-shadow:0 8px 24px rgba(5,28,49,.07);
   transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;
 }
-.career-item.is-right .career-card{grid-column:3}
+.career-item.is-left .career-card{grid-row:1;align-self:end}
+.career-item.is-right .career-card{grid-row:3;align-self:start}
 .career-card:hover{
   transform:translateY(-3px);
   border-color:#9edfee;
@@ -115,80 +124,55 @@
 .career-card::after{
   content:"";
   position:absolute;
-  top:34px;
-  right:-33px;
-  width:32px;
-  height:2px;
+  left:24px;
+  bottom:-29px;
+  width:2px;
+  height:28px;
   background:#54d7f2;
-  opacity:.8;
+  opacity:.85;
 }
-.career-item.is-right .career-card::after{
-  right:auto;
-  left:-33px;
-}
+.career-item.is-right .career-card::after{top:-29px;bottom:auto}
 .career-logo{
-  width:68px;
-  height:68px;
+  width:58px;
+  height:58px;
+  flex:0 0 58px;
   display:grid;
   place-items:center;
   padding:5px;
   border:1px solid #e3eaf0;
-  border-radius:12px;
+  border-radius:11px;
   background:#fff;
   overflow:hidden;
 }
-.career-logo img{
-  display:block;
-  width:100%;
-  height:100%;
-  object-fit:contain;
-}
-.christ-logo{
-  align-content:center;
-  gap:3px;
-  color:#214d83;
-  border-color:#e4e9ef;
-  text-align:center;
-  font-family:Georgia,serif;
-}
-.christ-logo span{
-  font-size:12px;
-  font-weight:800;
-  letter-spacing:.4px;
-}
-.christ-logo small{
-  font-family:"DM Sans",Arial,sans-serif;
-  font-size:7px;
-  letter-spacing:1.1px;
-  color:#7b8794;
-}
-.career-details{min-width:0}
+.career-logo img{display:block;width:100%;height:100%;object-fit:contain}
+.christ-logo{align-content:center;gap:3px;color:#214d83;border-color:#e4e9ef;text-align:center;font-family:Georgia,serif}
+.career-details{min-width:0;width:100%}
 .career-topline{
   display:flex;
   align-items:center;
   justify-content:space-between;
   flex-wrap:wrap;
   gap:7px;
-  margin:0 0 7px;
+  margin:0 0 8px;
 }
 .career-period{
   display:inline-flex;
   align-items:center;
-  padding:5px 9px;
+  padding:5px 8px;
   border-radius:6px;
   background:#e9f8fc;
   color:#087da5;
-  font-size:11px;
+  font-size:10px;
   font-weight:800;
-  letter-spacing:.25px;
+  letter-spacing:.2px;
 }
 .career-current{
   display:inline-flex;
-  padding:5px 9px;
+  padding:5px 8px;
   border-radius:20px;
   background:#e6f5ef;
   color:#28734e;
-  font-size:10px;
+  font-size:9px;
   font-weight:800;
   letter-spacing:.3px;
   text-transform:uppercase;
@@ -196,416 +180,101 @@
 .career-details h3{
   margin:0 0 5px !important;
   color:#123550;
-  font:800 18px/1.3 Manrope,sans-serif;
+  font:800 16px/1.32 Manrope,sans-serif;
 }
 .career-institution{
   margin:0 0 4px !important;
   color:#294d67 !important;
-  font-size:14px;
+  font-size:12px;
   font-weight:700;
   line-height:1.5 !important;
 }
 .career-meta{
-  margin:0 0 9px !important;
+  margin:0 0 8px !important;
   color:#718496 !important;
-  font-size:12px;
+  font-size:10.5px;
   line-height:1.5 !important;
 }
 .career-description{
   margin:8px 0 0 !important;
   color:#5b7183 !important;
-  font-size:13px;
-  line-height:1.65 !important;
+  font-size:11px;
+  line-height:1.6 !important;
 }
 .career-node{
-  grid-column:2;
-  grid-row:1;
+  grid-column:1;
+  grid-row:2;
   justify-self:center;
+  align-self:center;
   z-index:2;
-  width:18px;
-  height:18px;
+  width:17px;
+  height:17px;
   border:4px solid #fff;
   border-radius:50%;
   background:#1fa9ce;
-  box-shadow:0 0 0 2px #8cdeed,0 0 0 7px rgba(84,215,242,.12);
+  box-shadow:0 0 0 2px #8cdeed,0 0 0 6px rgba(84,215,242,.12);
 }
 .career-item.is-current .career-node{
-  width:22px;
-  height:22px;
+  width:21px;
+  height:21px;
   background:#087da5;
-  box-shadow:0 0 0 3px #8cdeed,0 0 0 9px rgba(84,215,242,.16);
+  box-shadow:0 0 0 3px #8cdeed,0 0 0 8px rgba(84,215,242,.16);
 }
-@media(max-width:760px){
-  .career-timeline{gap:18px;padding:8px 0 8px 0}
-  .career-timeline::before{
-    left:17px;
-    transform:none;
-  }
-  .career-item{
-    grid-template-columns:36px minmax(0,1fr);
-  }
-  .career-card,
-  .career-item.is-right .career-card{
-    grid-column:2;
-    padding:15px;
-    grid-template-columns:54px minmax(0,1fr);
-    gap:12px;
-  }
-  .career-card::after,
-  .career-item.is-right .career-card::after{
-    left:-20px;
-    right:auto;
-    width:19px;
-  }
-  .career-logo{width:54px;height:54px;padding:4px;border-radius:10px}
-  .career-node{grid-column:1;width:15px;height:15px}
-  .career-item.is-current .career-node{width:19px;height:19px}
-  .career-details h3{font-size:16px}
-  .career-institution{font-size:13px}
-  .career-meta{font-size:11px}
-  .career-description{font-size:12px}
-}
-@media(prefers-reduced-motion:reduce){
-  .career-card{transition:none}
-}
-
-/* CHRIST University supplied gold emblem */
-.career-logo.christ-logo{
-  padding:6px;
-  background:#ffffff;
-  border:1px solid #e7dfc5;
-}
-.career-logo.christ-logo img{
-  width:100%;
-  height:100%;
-  object-fit:contain;
-  display:block;
-}
-
-
-/* Code 009 — animated academic solar system */
-.education-solar-section{
-  margin:58px 0 34px;
-  padding:12px 0 8px;
-}
-.education-solar-heading{
-  text-align:center;
-  margin:0 auto 10px;
-  max-width:690px;
-}
-.education-solar-heading .eyebrow{
-  margin:0 0 7px;
-}
-.education-solar-heading h2{
-  margin:0 0 8px;
-  color:var(--navy2);
-  font:800 clamp(25px,3vw,34px)/1.2 Manrope,sans-serif;
-}
-.education-solar-heading p:last-child{
-  margin:0;
-  color:var(--muted);
-  font-size:14px;
-  line-height:1.6;
-}
-.education-solar-stage{
-  position:relative;
-  width:100%;
-  max-width:1160px;
-  height:680px;
-  margin:20px auto 0;
-  isolation:isolate;
-  overflow:hidden;
-  border-radius:22px;
-  background:
-    radial-gradient(ellipse at 50% 49%,rgba(255,246,220,.58) 0,rgba(255,255,255,0) 27%),
-    radial-gradient(ellipse at 50% 50%,rgba(83,178,209,.065) 0,rgba(255,255,255,0) 68%);
-}
-.edu-orbit{
-  position:absolute;
-  left:50%;
-  top:50%;
-  border:1.25px solid rgba(61,139,169,.22);
-  border-radius:50%;
-  transform-origin:center;
-  pointer-events:none;
-  z-index:1;
-  box-shadow:0 0 0 1px rgba(255,255,255,.72),inset 0 0 16px rgba(84,215,242,.025);
-}
-.edu-orbit--inner{
-  width:53%;
-  height:43%;
-  animation:edu-orbit-turn 27s linear infinite;
-}
-.edu-orbit--middle{
-  width:73%;
-  height:62%;
-  border-color:rgba(190,150,78,.24);
-  animation:edu-orbit-turn 39s linear infinite reverse;
-}
-.edu-orbit--outer{
-  width:92%;
-  height:80%;
-  border-color:rgba(118,103,177,.2);
-  animation:edu-orbit-turn 53s linear infinite;
-}
-@keyframes edu-orbit-turn{
-  from{transform:translate(-50%,-50%) rotate(-9deg)}
-  to{transform:translate(-50%,-50%) rotate(351deg)}
-}
-.edu-planet{
-  position:absolute;
-  display:block;
-  width:58px;
-  height:58px;
-  border-radius:50%;
-  transform:translate(-50%,-50%);
-  box-shadow:inset -10px -12px 19px rgba(5,24,48,.34),inset 5px 5px 13px rgba(255,255,255,.58),0 0 0 5px rgba(255,255,255,.62),0 0 24px currentColor;
-}
-.edu-planet::before{
-  content:"";
-  position:absolute;
-  inset:7%;
-  border-radius:50%;
-  opacity:.48;
-  background:
-    radial-gradient(ellipse at 26% 33%,rgba(255,255,255,.48) 0 5%,transparent 24%),
-    radial-gradient(ellipse at 67% 61%,rgba(0,30,65,.35) 0 11%,transparent 28%),
-    radial-gradient(ellipse at 43% 73%,rgba(255,255,255,.24) 0 7%,transparent 20%);
-  mix-blend-mode:screen;
-}
-.edu-planet::after{
-  content:"";
-  position:absolute;
-  left:-22%;
-  top:39%;
-  width:144%;
-  height:25%;
-  border:2px solid rgba(255,255,255,.62);
-  border-left-color:rgba(255,255,255,.15);
-  border-right-color:rgba(255,255,255,.15);
-  border-radius:50%;
-  transform:rotate(-28deg);
-  opacity:.62;
-}
-.edu-planet--btech{
-  left:16%;
-  top:76%;
-  width:54px;
-  height:54px;
-  color:#43c5eb;
-  background:radial-gradient(circle at 31% 26%,#f4ffff 0 3%,#9deaff 9%,#36a9dc 31%,#0871ac 63%,#062c56 100%);
-}
-.edu-planet--mtech{
-  left:20%;
-  top:13%;
-  width:62px;
-  height:62px;
-  color:#efad43;
-  background:radial-gradient(circle at 31% 25%,#fff9df 0 4%,#ffd888 10%,#f3a12f 32%,#b85b12 67%,#582b10 100%);
-}
-.edu-planet--phd{
-  left:83%;
-  top:28%;
-  width:76px;
-  height:76px;
-  color:#a78ae7;
-  background:radial-gradient(circle at 31% 25%,#fff4ff 0 3%,#d9b8ff 9%,#9c61e9 30%,#6439b2 63%,#241b57 100%);
-}
-.edu-planet--phd::after{
-  height:31%;
-  top:36%;
-  border-width:3px;
-  border-color:rgba(208,181,255,.86);
-  box-shadow:0 0 9px rgba(155,111,245,.62);
-}
-.edu-sun{
-  position:absolute;
-  z-index:4;
-  left:50%;
-  top:50%;
-  width:152px;
-  height:152px;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  gap:4px;
-  transform:translate(-50%,-50%);
-  border:1px solid #e8bd5c;
-  border-radius:50%;
-  color:#17344e;
-  text-align:center;
-  background:
-    radial-gradient(circle at 38% 28%,#fffdf1 0 9%,#fff0b6 26%,#f8d66d 55%,#e9ae38 78%,#ca8424 100%);
-  box-shadow:0 0 0 8px rgba(244,202,102,.12),0 0 34px rgba(226,171,61,.36),inset 0 0 18px rgba(255,255,255,.72),0 10px 28px rgba(148,110,43,.13);
-  animation:edu-sun-glow 5s ease-in-out infinite;
-}
-.edu-sun-icon{
-  font-size:28px;
-  line-height:1;
-  color:#284d6b;
-}
-.edu-sun strong{
-  font:800 16px/1.12 Manrope,sans-serif;
-  letter-spacing:-.3px;
-}
-.edu-sun small{
-  margin-top:3px;
-  font-size:7px;
-  font-weight:800;
-  letter-spacing:1.2px;
-  color:#80612d;
-}
-@keyframes edu-sun-glow{
-  0%,100%{box-shadow:0 0 0 8px rgba(244,202,102,.12),0 0 34px rgba(226,171,61,.36),inset 0 0 18px rgba(255,255,255,.72),0 10px 28px rgba(148,110,43,.13)}
-  50%{box-shadow:0 0 0 12px rgba(244,202,102,.1),0 0 48px rgba(226,171,61,.46),inset 0 0 22px rgba(255,255,255,.82),0 12px 34px rgba(148,110,43,.16)}
-}
-.edu-card{
-  position:absolute;
-  z-index:6;
-  width:32%;
-  max-width:360px;
-  min-width:280px;
-  display:grid;
-  grid-template-columns:62px minmax(0,1fr);
-  align-items:start;
-  gap:13px;
-  padding:17px 16px;
-  border:1px solid #dce7ee;
-  border-radius:16px;
-  background:rgba(255,255,255,.96);
-  box-shadow:0 12px 32px rgba(17,53,79,.09),0 2px 7px rgba(17,53,79,.035);
-  backdrop-filter:blur(8px);
-  transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease;
-}
-.edu-card:hover{
-  transform:translateY(-4px);
-  border-color:#9cddec;
-  box-shadow:0 18px 38px rgba(17,53,79,.13);
-}
-.edu-card--mtech{left:1.2%;top:2%}
-.edu-card--btech{left:1.2%;bottom:2%}
-.edu-card--phd{right:1.2%;top:8%}
-.edu-card-logo{
-  width:62px;
-  height:62px;
-  display:grid;
-  place-items:center;
-  padding:3px;
-  border:1px solid #edf1f4;
-  border-radius:11px;
-  background:#fff;
-  overflow:hidden;
-}
-.edu-card-logo img{
-  display:block;
-  width:100%;
-  height:100%;
-  object-fit:contain;
-}
-.edu-card-content{min-width:0}
-.edu-card-top{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  flex-wrap:wrap;
-  gap:5px;
-  margin-bottom:7px;
-}
-.edu-period{
-  display:inline-flex;
-  padding:5px 8px;
-  border-radius:6px;
-  color:#087da5;
-  background:#eaf8fc;
-  font-size:11px;
-  font-weight:800;
-  letter-spacing:.15px;
+.career-logo.christ-logo{padding:6px;background:#fff;border:1px solid #e7dfc5}
+.education-title{margin-top:42px!important}
+.education-intro{margin-bottom:18px}
+.education-timeline{
+  --timeline-columns:3;
+  grid-template-columns:repeat(var(--timeline-columns),minmax(230px,1fr));
+  margin-bottom:28px;
 }
 .edu-degree-tag{
-  color:#8394a2;
-  font-size:10px;
+  display:inline-flex;
+  padding:4px 7px;
+  border-radius:5px;
+  color:#637b8c;
+  background:#f0f5f8;
+  font-size:9px;
   font-weight:800;
-  letter-spacing:1px;
+  letter-spacing:.7px;
   text-transform:uppercase;
 }
-.edu-card h3{
-  margin:0 0 5px !important;
-  color:#173a56;
-  font:800 17px/1.28 Manrope,sans-serif;
-}
-.edu-institution{
-  margin:0 !important;
-  color:#35566f !important;
-  font-size:12px;
-  font-weight:700;
-  line-height:1.5 !important;
-}
-.edu-research-title{
-  margin-top:9px;
-  padding-top:8px;
-  border-top:1px solid #e8eef2;
-}
-.edu-research-title b{
+.education-project{margin-top:9px;padding-top:8px;border-top:1px solid #e8eef2}
+.education-project b{
   display:block;
-  margin-bottom:3px;
+  margin-bottom:4px;
   color:#087da5;
-  font-size:10px;
+  font-size:9px;
   font-weight:800;
   letter-spacing:.55px;
   text-transform:uppercase;
 }
-.edu-research-title p{
-  margin:0 !important;
-  color:#607487 !important;
-  font-size:11px;
-  line-height:1.5 !important;
+.education-project p{
+  margin:0!important;
+  color:#607487!important;
+  font-size:10.5px;
+  line-height:1.5!important;
 }
-@media(max-width:900px){
-  .education-solar-stage{
-    display:flex;
-    flex-direction:column;
-    gap:14px;
-    height:auto;
-    min-height:0;
-    padding:290px 4px 8px;
-    overflow:hidden;
+@media(max-width:760px){
+  .career-timeline{
+    grid-template-columns:repeat(var(--timeline-columns),minmax(230px,1fr));
+    gap:12px;
+    padding:12px 4px 16px;
+    -webkit-overflow-scrolling:touch;
   }
-  .edu-orbit{
-    top:140px;
-    width:88%;
-    height:245px;
-  }
-  .edu-orbit--middle{width:72%;height:212px}
-  .edu-orbit--inner{width:55%;height:176px}
-  .edu-sun{top:140px;width:124px;height:124px}
-  .edu-sun strong{font-size:14px}
-  .edu-sun-icon{font-size:24px}
-  .edu-card,
-  .edu-card--mtech,
-  .edu-card--btech,
-  .edu-card--phd{
-    position:relative;
-    inset:auto;
-    width:100%;
-    max-width:none;
-    min-width:0;
-  }
-  .edu-card--btech{order:1}
-  .edu-card--mtech{order:2}
-  .edu-card--phd{order:3}
+  .career-item{grid-template-rows:minmax(230px,1fr) 28px minmax(230px,1fr)}
+  .career-card{padding:15px 14px}
+  .career-details h3{font-size:15px}
+  .career-institution{font-size:11.5px}
+  .career-meta{font-size:10px}
+  .career-description{font-size:10.5px}
 }
 @media(max-width:440px){
-  .education-solar-stage{padding-top:270px}
-  .edu-card{grid-template-columns:52px minmax(0,1fr);gap:10px;padding:14px 12px}
-  .edu-card-logo{width:52px;height:52px}
-  .edu-card h3{font-size:15px}
-  .edu-research-title p{font-size:10.5px}
-  .edu-card-top{justify-content:flex-start}
+  .career-timeline{grid-template-columns:repeat(var(--timeline-columns),minmax(245px,1fr))}
+  .career-item{grid-template-rows:minmax(238px,1fr) 28px minmax(238px,1fr)}
+  .career-logo{width:52px;height:52px;flex-basis:52px}
 }
-@media(prefers-reduced-motion:reduce){
-  .edu-orbit,.edu-sun{animation:none !important}
-}
+@media(prefers-reduced-motion:reduce){.career-card{transition:none}}
 
 
 /* Code 009: keep the full name on one line in the Home hero */
