@@ -277,6 +277,40 @@
 @media(prefers-reduced-motion:reduce){.career-card{transition:none}}
 
 
+
+/* Highlight the current professional role with a calm green pulse and fading rings */
+.career-node{position:relative}
+.career-item.is-current .career-node{
+  background:#1b9b64;
+  box-shadow:0 0 0 3px #b8efd3,0 0 0 7px rgba(40,181,112,.16),0 0 18px rgba(35,176,105,.55);
+  animation:current-node-glow 2.6s ease-in-out infinite;
+}
+.career-item.is-current .career-node::before,
+.career-item.is-current .career-node::after{
+  content:"";
+  position:absolute;
+  inset:-8px;
+  border:2px solid rgba(35,176,105,.58);
+  border-radius:50%;
+  opacity:0;
+  pointer-events:none;
+  animation:current-node-ripple 2.6s ease-out infinite;
+}
+.career-item.is-current .career-node::after{animation-delay:1.3s}
+@keyframes current-node-glow{
+  0%,100%{box-shadow:0 0 0 3px #b8efd3,0 0 0 7px rgba(40,181,112,.13),0 0 12px rgba(35,176,105,.34)}
+  50%{box-shadow:0 0 0 4px #a4e9c5,0 0 0 10px rgba(40,181,112,.22),0 0 24px rgba(35,176,105,.68)}
+}
+@keyframes current-node-ripple{
+  0%{transform:scale(.55);opacity:.72}
+  75%,100%{transform:scale(2.8);opacity:0}
+}
+@media(prefers-reduced-motion:reduce){
+  .career-item.is-current .career-node,
+  .career-item.is-current .career-node::before,
+  .career-item.is-current .career-node::after{animation:none}
+}
+
 /* Code 009: keep the full name on one line in the Home hero */
 .hero-copy{max-width:720px}
 .hero h1{
