@@ -105,11 +105,13 @@ function renderTeachingCourses(id,arr){
 
     const courseMap=new Map();
     filtered.forEach(c=>{
-      const key=[c.academicYear,c.semester,c.code,c.subject,c.type].join("|");
+      const key=[c.academicYear,c.semester,c.subject,c.type].join("|");
       if(!courseMap.has(key)){
-        courseMap.set(key,{...c,offerings:[]});
+        courseMap.set(key,{...c,codes:[],offerings:[]});
       }
-      courseMap.get(key).offerings.push(c);
+      const grouped=courseMap.get(key);
+      if(!grouped.codes.includes(c.code))grouped.codes.push(c.code);
+      grouped.offerings.push(c);
     });
 
     const groupedCourses=[...courseMap.values()];
@@ -141,7 +143,7 @@ function renderTeachingCourses(id,arr){
           :"";
 
         return '<article class="course-card '+semesterTone+'">'+
-          '<div class="course-card-top"><span class="course-code">'+esc(c.code)+'</span><span class="course-type course-type--'+esc(typeClass)+'">'+esc(c.type)+'</span></div>'+
+          '<div class="course-card-top"><span class="course-code">'+c.codes.map(code=>esc(code)).join(' · ')+'</span><span class="course-type course-type--'+esc(typeClass)+'">'+esc(c.type)+'</span></div>'+
           '<h3>'+esc(c.subject)+'</h3>'+
           '<span class="course-semester-label">'+esc(c.semester)+'</span>'+
           '<div class="course-offerings">'+offeringHeading+offeringsMarkup+'</div>'+
