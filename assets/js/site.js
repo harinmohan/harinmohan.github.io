@@ -21,7 +21,7 @@ setActiveNavigation();
 const toggle=document.querySelector(".menu-toggle"); if(toggle) toggle.addEventListener("click",()=>{const nav=document.querySelector(".main-nav");const open=nav.classList.toggle("open");toggle.setAttribute("aria-expanded",String(open))});
 document.querySelectorAll("main > section, .page-hero, .content-section").forEach(el=>el.classList.add("fade-in"));
 const year=document.getElementById("year"); if(year)year.textContent=new Date().getFullYear();
-async function loadData(){try{const r=await fetch(DATA_BASE+"site-content.json?v=courses-20261225-2");if(!r.ok)return;const d=await r.json();
+async function loadData(){try{const r=await fetch(DATA_BASE+"site-content.json?v=courses-20261225-3");if(!r.ok)return;const d=await r.json();
   renderCards("rnd-list",d.researchProjects,"project");renderTable("grants-list",d.grants,["year","title","fundingAgency","role","status","amount","duration"]);renderTable("students-list",d.students,["degree","title","year","status","role"]);
   renderList("publication-list",d.publications,p=>`<b>${esc(p.title)}</b> (${esc(p.year)}). ${esc(p.venue||"")} ${p.doi?`<a target="_blank" rel="noopener" href="https://doi.org/${encodeURIComponent(p.doi)}">DOI ↗</a>`:""}`);
   renderList("patent-list",d.patents,p=>`<b>${esc(p.title)}</b> — ${esc(p.type||"Patent")} · ${esc(p.year)} ${p.number?`· ${esc(p.number)}`:""} ${p.status?`· ${esc(p.status)}`:""}`);
@@ -66,7 +66,7 @@ function renderTeachingCourses(id,arr){
       '<article class="course-stat course-stat--wide"><span class="course-stat-value">'+totalBatchStrength.toLocaleString()+'</span><span class="course-stat-label">Students across listed batches</span></article>';
   }
 
-  const semesterOrder={"IVth Semester":4,"Vth Semester":5,"VIth Semester":6,"VIIth Semester":7};
+  const semesterOrder={"Ist Semester":1,"IVth Semester":4,"Vth Semester":5,"VIth Semester":6,"VIIth Semester":7};
   function applyFilters(){
     const query=(search?.value||"").trim().toLowerCase();
     const year=yearFilter?.value||"";

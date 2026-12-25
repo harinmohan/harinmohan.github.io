@@ -192,6 +192,86 @@
       "code": "23ERE743",
       "subject": "Machine Learning for Smart Grid",
       "type": "Theory"
+    },
+    {
+      "academicYear": "2026-27",
+      "semester": "VIth Semester",
+      "batch": "EL 2K24",
+      "programme": "EL",
+      "students": 78,
+      "code": "24ERP601",
+      "subject": "Computer Networks",
+      "type": "Theory"
+    },
+    {
+      "academicYear": "2026-27",
+      "semester": "VIth Semester",
+      "batch": "EL 2K24",
+      "programme": "EL",
+      "students": 78,
+      "code": "24ERS606",
+      "subject": "Seminar (Practical)",
+      "type": "Seminar"
+    },
+    {
+      "academicYear": "2026-27",
+      "semester": "VIth Semester",
+      "batch": "EL 2K24",
+      "programme": "EL",
+      "students": 78,
+      "code": "24ERP601(B)",
+      "subject": "Computer Networks (Practical)",
+      "type": "Practical"
+    },
+    {
+      "academicYear": "2025-26",
+      "semester": "IVth Semester",
+      "batch": "EL 2K24",
+      "programme": "EL",
+      "students": 78,
+      "code": "24ERP403(B)",
+      "subject": "Electrical Technology (Practical)",
+      "type": "Practical"
+    },
+    {
+      "academicYear": "2026-27",
+      "semester": "Ist Semester",
+      "batch": "IIC 2K26 A",
+      "programme": "IIC",
+      "students": 5,
+      "code": "221EEE030",
+      "subject": "Machine Learning",
+      "type": "Theory"
+    },
+    {
+      "academicYear": "2026-27",
+      "semester": "Ist Semester",
+      "batch": "IIC 2K26 A",
+      "programme": "IIC",
+      "students": 5,
+      "code": "221RGE100",
+      "subject": "Research Methodology and IPR",
+      "type": "Theory"
+    },
+    {
+      "academicYear": "2026-27",
+      "semester": "Ist Semester",
+      "batch": "EL 2K26",
+      "programme": "EL",
+      "students": 70,
+      "code": "24HUL111",
+      "subject": "Design Thinking (Practical)",
+      "type": "Practical"
+    },
+    {
+      "academicYear": "2026-27",
+      "semester": "Ist Semester",
+      "batch": "EV 2K26",
+      "programme": "EV",
+      "students": 11,
+      "code": "221RGE100",
+      "subject": "Research Methodology and IPR",
+      "type": "Theory"
     }
   ],
   "talks": [],
