@@ -315,3 +315,28 @@ async function loadMetrics(){try{const r=await fetch(DATA_BASE+"openalex-metrics
   window.addEventListener("resize",updateButtons,{passive:true});
   updateButtons();
 })();
+
+ 
+/* Code 009 — reusable back-to-top button on all portfolio pages */
+(function initBackToTop(){
+  if(!document.body || document.getElementById("backToTop")) return;
+  const button=document.createElement("button");
+  button.id="backToTop";
+  button.className="back-to-top";
+  button.type="button";
+  button.setAttribute("aria-label","Back to top");
+  button.setAttribute("title","Back to top");
+  button.innerHTML='<span aria-hidden="true">↑</span>';
+  document.body.appendChild(button);
+
+  function updateVisibility(){
+    button.classList.toggle("is-visible",window.scrollY>260);
+  }
+  button.addEventListener("click",()=>{
+    const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({top:0,behavior:reduced?"auto":"smooth"});
+  });
+  window.addEventListener("scroll",updateVisibility,{passive:true});
+  window.addEventListener("pageshow",updateVisibility);
+  updateVisibility();
+})();
