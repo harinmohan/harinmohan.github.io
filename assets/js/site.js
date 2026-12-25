@@ -290,3 +290,28 @@ async function loadMetrics(){try{const r=await fetch(DATA_BASE+"openalex-metrics
   output.textContent="";
   step();
 })();
+
+
+/* Code 009 — accessible arrow controls for the Education timeline */
+(function initEducationTimelineControls(){
+  const timeline=document.getElementById("educationTimeline");
+  const left=document.getElementById("educationTimelineLeft");
+  const right=document.getElementById("educationTimelineRight");
+  if(!timeline||!left||!right||timeline.dataset.arrowControlsReady==="true") return;
+  timeline.dataset.arrowControlsReady="true";
+
+  function updateButtons(){
+    const maxScroll=timeline.scrollWidth-timeline.clientWidth;
+    left.disabled=timeline.scrollLeft<=2;
+    right.disabled=maxScroll<=2||timeline.scrollLeft>=maxScroll-2;
+  }
+  function scrollTimeline(direction){
+    const amount=Math.max(260,Math.round(timeline.clientWidth*.78));
+    timeline.scrollBy({left:direction*amount,behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+  }
+  left.addEventListener("click",()=>scrollTimeline(-1));
+  right.addEventListener("click",()=>scrollTimeline(1));
+  timeline.addEventListener("scroll",updateButtons,{passive:true});
+  window.addEventListener("resize",updateButtons,{passive:true});
+  updateButtons();
+})();
