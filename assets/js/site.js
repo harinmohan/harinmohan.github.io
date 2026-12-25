@@ -103,36 +103,53 @@ function renderTeachingCourses(id,arr){
         (!type||c.type===type);
     });
 
-    if(count)count.textContent='Showing '+filtered.length+' of '+courses.length+' teaching assignments';
-    if(!filtered.length){
-      root.innerHTML='<div class="course-empty"><span>⌕</span><b>No matching courses</b><p>Try another search or reset the filters.</p></div>';
-      return;
-    }
-
-    const groups=new Map();
+    const courseMap=new Map();
     filtered.forEach(c=>{
-      const key=c.academicYear||"Academic year not specified";
-      if(!groups.has(key))groups.set(key,[]);
-      groups.get(key).push(c);
+      const key=[c.academicYear,c.semester,c.code,c.subject,c.type].join("|");
+      if(!courseMap.has(key)){
+        courseMap.set(key,{...c,offerings:[]});
+      }
+      courseMap.get(key).offerings.push(c);
     });
 
-    const sortedYears=[...groups.entries()].sort((a,b)=>b[0].localeCompare(a[0]));
+    const groupedCourses=[...courseMap.values()];
+    if(count)count.textContent='Showing '+groupedCourses.length+' subject cards across '+filtered.length+' batch assignments';
+
+    const yearGroups=new Map();
+    groupedCourses.forEach(c=>{
+      const key=c.academicYear||"Academic year not specified";
+      if(!yearGroups.has(key))yearGroups.set(key,[]);
+      yearGroups.get(key).push(c);
+    });
+
+    const sortedYears=[...yearGroups.entries()].sort((a,b)=>b[0].localeCompare(a[0]));
     root.innerHTML=sortedYears.map(([academicYear,items])=>{
       const displayYear=academicYear.replace("-", "–");
       const sortedItems=[...items].sort(compareCoursesNewestFirst);
       const cards=sortedItems.map(c=>{
         const typeClass=(c.type||"Theory").toLowerCase();
         const semesterTone=semesterNumber(c.semester)%2===1?"course-card--odd":"course-card--even";
+        const offeringsMarkup=c.offerings.map(offering=>
+          '<div class="course-offering">'+
+            '<span class="course-programme">'+esc(offering.programme)+' programme</span>'+
+            '<span><b>Batch</b> '+esc(offering.batch)+'</span>'+
+            '<span><b>Batch strength</b> '+esc(offering.students)+'</span>'+
+          '</div>'
+        ).join("");
+        const offeringHeading=c.offerings.length>1
+          ?'<div class="course-offerings-heading">'+c.offerings.length+' batch offerings</div>'
+          :"";
+
         return '<article class="course-card '+semesterTone+'">'+
           '<div class="course-card-top"><span class="course-code">'+esc(c.code)+'</span><span class="course-type course-type--'+esc(typeClass)+'">'+esc(c.type)+'</span></div>'+
           '<h3>'+esc(c.subject)+'</h3>'+
           '<span class="course-semester-label">'+esc(c.semester)+'</span>'+
-          '<div class="course-card-details"><span class="course-programme">'+esc(c.programme)+' programme</span><span><b>Batch</b> '+esc(c.batch)+'</span><span><b>Batch strength</b> '+esc(c.students)+'</span></div>'+
+          '<div class="course-offerings">'+offeringHeading+offeringsMarkup+'</div>'+
           '</article>';
       }).join("");
 
       return '<section class="course-semester-group" aria-label="Academic year '+esc(displayYear)+'">'+
-        '<div class="course-group-heading"><h3>'+esc(displayYear)+'</h3><span class="course-group-count">'+items.length+' '+(items.length===1?"teaching assignment":"teaching assignments")+'</span></div>'+
+        '<div class="course-group-heading"><h3>'+esc(displayYear)+'</h3><span class="course-group-count">'+items.length+' '+(items.length===1?"subject card":"subject cards")+'</span></div>'+
         '<div class="course-card-grid">'+cards+'</div>'+
         '</section>';
     }).join("");

@@ -771,3 +771,41 @@
 .course-card--even::before{
   background:#2ca56f;
 }
+
+
+/* Consolidated course cards: list all batches for the same subject code */
+.course-offerings{
+  display:grid;
+  gap:8px;
+  margin-top:1px;
+  padding-top:11px;
+  border-top:1px solid #edf1f4;
+}
+.course-offerings-heading{
+  color:#087da5;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:.55px;
+  text-transform:uppercase;
+}
+.course-offering{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:7px 13px;
+  color:#6c8191;
+  font-size:11px;
+  line-height:1.45;
+}
+.course-offering+.course-offering{
+  padding-top:8px;
+  border-top:1px dashed #e7edf1;
+}
+.course-offering b{
+  color:#476378;
+  font-weight:700;
+}
+.course-offerings .course-programme{
+  display:inline-flex;
+  align-items:center;
+}
